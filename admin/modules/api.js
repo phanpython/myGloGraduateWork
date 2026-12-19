@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:4545";
+const BASE_URL = "https://myglodiplomeserver.onrender.com";
 const RESOURCE = "services";
 
 const request = async (path, options = {}) => {
@@ -9,6 +9,12 @@ const request = async (path, options = {}) => {
 
   if (options.method === "DELETE") return true;
 
+  return res.json();
+};
+
+export const getUsers = async () => {
+  const res = await fetch(`${BASE_URL}/users`);
+  if (!res.ok) throw new Error(`Ошибка ${res.status}: GET /users`);
   return res.json();
 };
 

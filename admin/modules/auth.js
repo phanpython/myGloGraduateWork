@@ -1,4 +1,5 @@
 import { setCookie } from "./cookies";
+import { getUsers } from "./api";
 
 export const initLoginPage = () => {
   const form = document.querySelector(".main-form form");
@@ -21,9 +22,14 @@ export const initLoginPage = () => {
     if (passWarning) passWarning.style.display = "none";
   };
 
+  const clearInputs = () => {
+    nameInput.value = "";
+    passInput.value = "";
+  };
+
   hideWarnings();
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const name = nameInput.value.trim();
@@ -31,31 +37,27 @@ export const initLoginPage = () => {
 
     hideWarnings();
 
-    fetch("http://localhost:4545/users")
-      .then((r) => {
-        if (!r.ok) throw new Error("Сервер авторизации недоступен");
-        return r.json();
-      })
-      .then((users) => {
-        const user = users.find((u) => u.login === name);
+    try {
+      const users = await getUsers();
+      const user = users.find((u) => u.login === name);
 
-        if (!user) {
-          showWarning(nameWarning);
-          nameInput.value = "";
-          passInput.value = "";
-          return;
-        }
+      if (!user) {
+        showWarning(nameWarning);
+        clearInputs();
+        return;
+      }
 
-        if (user.password !== pass) {
-          showWarning(passWarning);
-          nameInput.value = "";
-          passInput.value = "";
-          return;
-        }
+      if (user.password !== pass) {
+        showWarning(passWarning);
+        clearInputs();
+        return;
+      }
 
-        setCookie("auth", "true");
-        window.location.href = "./table.html";
-      })
-      .catch((err) => console.error("admin: авторизация недоступна", err));
+      setCookie("auth", "true");
+      window.location.href = "./table.html";
+    } catch (err) {
+      console.error("admin: авторизация недоступна", err);
+      alert("Сервер авторизации недоступен. Попробуйте позже.");
+    }
   });
 };

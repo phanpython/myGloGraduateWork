@@ -6,7 +6,9 @@
     "build": "webpack --mode=production",
     "watch": "webpack --watch --mode=development",
     "start": "webpack serve --mode=development --open",
-    "server": "json-server db/db.json --port 4545"
+    "server": "json-server db/db.json --port 4545",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "author": "Dmitry",
   "license": "ISC",
@@ -15,6 +17,7 @@
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^7.1.5",
     "eslint": "^10.15.0",
+    "gh-pages": "^6.3.0",
     "globals": "^17.14.0",
     "html-webpack-plugin": "^5.6.0",
     "json-server": "^1.0.0-beta.15",

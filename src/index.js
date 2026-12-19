@@ -17,6 +17,8 @@ import reviewsSlider from "./modules/reviewsSlider";
 import accordion from "./modules/accordion";
 import thanksMenu from "./modules/thanksMenu";
 import popupRepairTypes from "./modules/popupRepairTypes";
+import portfolioSliderMobile from "./modules/portfolioSliderMobile";
+import menuSlider from "./modules/menuSlider";
 
 menu();
 openNumber();
@@ -36,3 +38,5 @@ reviewsSlider();
 accordion();
 thanksMenu();
 popupRepairTypes();
+portfolioSliderMobile();
+menuSlider();

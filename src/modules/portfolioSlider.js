@@ -6,12 +6,12 @@ const portfolioSlider = () => {
   const slides = slider.querySelectorAll(".portfolio-slider__slide");
   const arrowLeft = document.getElementById("portfolio-arrow_left");
   const arrowRight = document.getElementById("portfolio-arrow_right");
-  const counterCurrent = wrap.querySelector(".slider-counter-content__current");
-  const counterTotal = wrap.querySelector(".slider-counter-content__total");
 
   const visible = 3;
   const maxIndex = slides.length - visible;
   let current = 0;
+
+  const mobileQuery = window.matchMedia("(max-width: 575px)");
 
   const update = () => {
     slides.forEach((slide, i) => {
@@ -19,12 +19,17 @@ const portfolioSlider = () => {
         i >= current && i < current + visible ? "flex" : "none";
     });
 
+    if (mobileQuery.matches) {
+      arrowLeft.style.display = "none";
+      arrowRight.style.display = "none";
+      return;
+    }
+
     arrowLeft.style.display = current === 0 ? "none" : "flex";
     arrowRight.style.display = current === maxIndex ? "none" : "flex";
-
-    if (counterCurrent) counterCurrent.textContent = current + 1;
-    if (counterTotal) counterTotal.textContent = maxIndex + 1;
   };
+
+  mobileQuery.addEventListener("change", update);
 
   arrowLeft.addEventListener("click", () => {
     current = Math.max(current - 1, 0);

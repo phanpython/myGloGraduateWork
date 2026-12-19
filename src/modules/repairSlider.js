@@ -118,6 +118,8 @@ const repairSlider = () => {
   });
 
   buttonsArrowRigth.addEventListener("click", () => {
+    console.log(12);
+
     index = Math.min(index + 1, buttons.length - 1);
     update();
   });

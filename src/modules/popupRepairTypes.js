@@ -1,3 +1,5 @@
+import { getServices } from "./api";
+
 const popupRepairTypes = () => {
   const popup = document.querySelector(".popup-repair-types");
   if (!popup) return;
@@ -33,21 +35,34 @@ const popupRepairTypes = () => {
       .join("");
   };
 
-  fetch("http://localhost:4545/services")
-    .then((response) => {
-      if (!response.ok) throw new Error("Не удалось получить список услуг");
-      return response.json();
-    })
-    .then((data) => {
-      const grouped = [];
-      data.forEach((item) => {
-        let group = grouped.find((g) => g.type === item.type);
-        if (!group) {
-          group = { type: item.type, list: [] };
-          grouped.push(group);
-        }
-        group.list.push(item);
-      });
+  const groupByType = (services) => {
+    const grouped = [];
+
+    services.forEach((item) => {
+      let group = grouped.find((g) => g.type === item.type);
+      if (!group) {
+        group = { type: item.type, list: [] };
+        grouped.push(group);
+      }
+      group.list.push(item);
+    });
+
+    return grouped;
+  };
+
+  const setActiveButton = (navList, activeBtn) => {
+    navList
+      .querySelectorAll(".popup-repair-types-nav__item")
+      .forEach((b) => b.classList.remove("popup-repair-active"));
+    activeBtn.classList.add("popup-repair-active");
+  };
+
+  const initRepairTypes = async (navList, renderTable) => {
+    try {
+      const data = await getServices();
+      const grouped = groupByType(data);
+
+      if (!grouped.length) return;
 
       navList.innerHTML = "";
 
@@ -56,19 +71,20 @@ const popupRepairTypes = () => {
         btn.className = "button_o popup-repair-types-nav__item";
         btn.textContent = group.type;
         btn.addEventListener("click", () => {
-          navList
-            .querySelectorAll(".popup-repair-types-nav__item")
-            .forEach((b) => b.classList.remove("popup-repair-active"));
-          btn.classList.add("popup-repair-active");
+          setActiveButton(navList, btn);
           renderTable(group.type, group.list);
         });
         navList.append(btn);
       });
 
-      navList.querySelector("button").classList.add("popup-repair-active");
+      setActiveButton(navList, navList.querySelector("button"));
       renderTable(grouped[0].type, grouped[0].list);
-    })
-    .catch((error) => console.error("popup-repair-types:", error));
+    } catch (error) {
+      console.error("popup-repair-types:", error);
+    }
+  };
+
+  initRepairTypes(navList, renderTable);
 
   popup
     .querySelector(".close, .mobile-close")

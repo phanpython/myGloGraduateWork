@@ -12,6 +12,7 @@ module.exports = {
   output: {
     filename: "./js/[name].js",
     path: path.resolve(__dirname, "dist"),
+    publicPath: "/myGloGraduateWork/",
   },
 
   module: {
@@ -46,10 +47,6 @@ module.exports = {
     }),
     new CopyWebpackPlugin({
       patterns: [
-        {
-          from: path.resolve(__dirname, "db"),
-          to: path.resolve(__dirname, "dist/db"),
-        },
         {
           from: path.resolve(__dirname, "src/images"),
           to: path.resolve(__dirname, "dist/images"),
